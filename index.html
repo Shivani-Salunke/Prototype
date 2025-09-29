@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sikkim Monastery Digital Heritage & Tourism Platform</title>
+  <meta name="description" content="Explore Sikkim’s monasteries through immersive 360° tours, multilingual guides, cultural events, maps, and a digital heritage library." />
+
+  <!-- Pannellum for inline 360° panorama -->
+  <link rel="stylesheet" href="https://unpkg.com/pannellum@2.5.6/build/pannellum.css" />
+  <script src="https://unpkg.com/pannellum@2.5.6/build/pannellum.js" defer></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2563eb"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="44" height="44" rx="10" fill="url(#g)"/>
+            <path d="M10 30 L24 14 L38 30" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="20" y="26" width="8" height="10" rx="1.5" fill="#ffffff"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <div class="brand-title">Sikkim Monasteries</div>
+          <div class="brand-sub">Digital heritage and travel in Sikkim</div>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#calendar">Calendar</a></li>
+          <li><a href="#map">Map</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact" class="btn btn-primary">Contact</a></li>
+          <li>
+            <button class="btn btn-secondary" id="openLogin">Login</button>
+          </li>
+          <li>
+            <span id="userChip" class="user-chip" hidden></span>
+            <button class="btn btn-ghost" id="logoutBtn" hidden>Logout</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Home -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <h1>Digital Heritage & Tourism Platform</h1>
+        <p>
+          Explore the monasteries of Sikkim through immersive 360° virtual tours,
+          multilingual guides, cultural calendars, an interactive map, and a digital heritage library.
+        </p>
+        <div class="hero-cta">
+          <a href="#demo" class="btn btn-primary">Try the Demo</a>
+          <a href="#features" class="btn btn-ghost">Explore Features</a>
+        </div>
+        <div class="chips"></div>
+      </div>
+      <div class="hero-media">
+        <div id="panoHero" class="pano-viewer" aria-label="360 degree viewer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="highlights">
+    <div class="container grid-3">
+      <div class="card highlight">
+        <div class="icon">🌐</div>
+        <h3>360° Virtual Tours</h3>
+        <p>Immersive monastery walkthroughs powered by Pannellum.</p>
+      </div>
+      <div class="card highlight">
+        <div class="icon">🗺️</div>
+        <h3>Geo Hotspots</h3>
+        <p>Interactive map with monastery locations and quick facts.</p>
+      </div>
+      <div class="card highlight">
+        <div class="icon">📚</div>
+        <h3>Digital Library</h3>
+        <p>Manuscripts, chants, images, and videos at your fingertips.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="section-title">Platform Features</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tours" role="tab">Virtual Tours</button>
+        <button class="tab" data-tab="guides" role="tab">Multilingual Guides</button>
+        <button class="tab" data-tab="library" role="tab">Heritage Library</button>
+        <button class="tab" data-tab="community" role="tab">Community</button>
+      </div>
+      <div class="tab-panels">
+        <div class="tab-panel active" id="tab-tours" role="tabpanel">
+          <div class="grid-3">
+            <div class="card feature-card">
+              <h3>Walkthroughs</h3>
+              <p>Explore interiors and courtyards with panoramic navigation.</p>
+              <button class="btn btn-secondary" data-scroll="#demo">Open Demo</button>
+            </div>
+            <div class="card feature-card">
+              <h3>Hotspots</h3>
+              <p>Click markers for info on artifacts, murals, and relics.</p>
+              <button class="btn btn-secondary" data-scroll="#map">View Map</button>
+            </div>
+            <div class="card feature-card">
+              <h3>Accessibility</h3>
+              <p>Keyboard navigation, captions, and descriptive text support.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-guides" role="tabpanel">
+          <div class="accordion">
+            <button class="acc-item" aria-expanded="false">
+              <span>English Audio Guide</span><span>▶</span>
+            </button>
+            <div class="acc-content">
+              <p>Sample narration describing monastery history and rituals.</p>
+              <audio controls preload="none">
+                <source src="https://cdn.pixabay.com/download/audio/2021/11/22/audio_3e7d6c1e6d.mp3?filename=soft-piano-ambient-110997.mp3" type="audio/mpeg" />
+              </audio>
+            </div>
+            <button class="acc-item" aria-expanded="false">
+              <span>हिन्दी पाठ मार्गदर्शिका</span><span>▶</span>
+            </button>
+            <div class="acc-content">
+              <p>डमी टेक्स्ट: मठ की स्थापना, स्थापत्य, और सांस्कृतिक महत्व।</p>
+            </div>
+            <button class="acc-item" aria-expanded="false">
+              <span>བོད་ཡིག་ལམ་སྟོན། (Tibetan)</span><span>▶</span>
+            </button>
+            <div class="acc-content">
+              <p>Placeholder Tibetan text for local language support.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-library" role="tabpanel">
+          <div class="grid-3">
+            <div class="card media-card">
+              <img src="https://images.unsplash.com/photo-1562408590-e32931084e23?q=80&w=1200&auto=format&fit=crop" alt="Scrolls" />
+              <div class="media-info">
+                <h4>Manuscripts</h4>
+                <p>Digitized pechas and scrolls.</p>
+              </div>
+            </div>
+            <div class="card media-card">
+              <img src="https://images.unsplash.com/photo-1559770377-0901a23a27ab?q=80&w=1200&auto=format&fit=crop" alt="Monastery" />
+              <div class="media-info">
+                <h4>Chants</h4>
+                <p>Sacred recitations and audio archives.</p>
+              </div>
+            </div>
+            <div class="card media-card">
+              <img src="https://images.unsplash.com/photo-1549643276-7b2f4248d32c?q=80&w=1200&auto=format&fit=crop" alt="Thangka" />
+              <div class="media-info">
+                <h4>Thangka Art</h4>
+                <p>High-resolution imagery and videos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-community" role="tabpanel">
+          <div class="grid-3">
+            <div class="card feature-card">
+              <h3>Local Guides</h3>
+              <p>Connect with certified guides for authentic experiences.</p>
+            </div>
+            <div class="card feature-card">
+              <h3>Artisans</h3>
+              <p>Discover crafts, workshops, and community enterprises.</p>
+            </div>
+            <div class="card feature-card">
+              <h3>Tourism Offices</h3>
+              <p>Official updates and itineraries for safe travel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo: 360 Viewer + AI Search Simulation -->
+  <section class="section" id="demo">
+    <div class="container">
+      <h2 class="section-title">Interactive Demo</h2>
+      <div class="demo-grid">
+        <div class="card pano-card">
+          <h3>360° Virtual Tour — Pemayangtse Monastery</h3>
+          <div class="iframe-container" aria-label="360 degree viewer">
+            <iframe src="https://www.360cities.net/embed_iframe/pemayangste-monastery-in-sikkim" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="card ai-card">
+          <h3>AI Manuscript Search (Simulated)</h3>
+          <div class="searchbar">
+            <input type="text" id="aiQuery" placeholder="Search manuscripts, chants, thangkas..." aria-label="AI search" />
+            <button class="btn btn-primary" id="aiSearch">Search</button>
+          </div>
+          <div class="ai-filters">
+            <label><input type="checkbox" id="fManuscripts" checked /> Manuscripts</label>
+            <label><input type="checkbox" id="fChants" checked /> Chants</label>
+            <label><input type="checkbox" id="fImages" checked /> Images</label>
+            <label><input type="checkbox" id="fVideos" checked /> Videos</label>
+          </div>
+          <ul class="ai-results" id="aiResults" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cultural Calendar -->
+  <section class="section" id="calendar">
+    <div class="container">
+      <h2 class="section-title">Cultural Calendar & Bookings</h2>
+      <div class="calendar-wrap card">
+        <div class="calendar-header">
+          <button class="btn-icon" id="prevMonth" aria-label="Previous month">◀</button>
+          <div>
+            <div id="calMonth" class="cal-month"></div>
+            <div id="calYear" class="cal-year"></div>
+          </div>
+          <button class="btn-icon" id="nextMonth" aria-label="Next month">▶</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Calendar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="section" id="map">
+    <div class="container">
+      <h2 class="section-title">Monastery Map (Prototype)</h2>
+    <div class="map-wrap card">
+        <div class="map" id="mapCanvas" aria-label="Sikkim map placeholder">
+          <!-- Hotspots injected by JS -->
+        </div>
+        <div class="map-legend">
+          <span class="dot"></span>
+          <span>Tap a hotspot for details</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">About</h2>
+      <div class="about-grid">
+        <div class="card about-card">
+          <h3>Platform</h3>
+          <p>
+            A modern web experience to explore Sikkim's monasteries with immersive tours,
+            cultural knowledge, and accessible design.
+          </p>
+          <ul class="meta">
+            <li><strong>Focus:</strong> Travel & Culture</li>
+            <li><strong>Access:</strong> Inclusive, multilingual guides</li>
+            <li><strong>Content:</strong> Virtual tours, events, and library</li>
+          </ul>
+        </div>
+        <div class="card about-card">
+          <h3>Experience</h3>
+          <p>Clean, responsive UI with smooth navigation and engaging visuals.</p>
+          <ul class="team">
+            <li>Virtual tours and hotspots</li>
+            <li>Event calendar with booking</li>
+            <li>Heritage library browser</li>
+          </ul>
+        </div>
+        <div class="card about-card">
+          <h3>Community</h3>
+          <p>Designed to spotlight local culture and improve visitor awareness.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact & Feedback</h2>
+      <form class="card form" id="contactForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+            <small class="error" id="errName"></small>
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            <small class="error" id="errEmail"></small>
+          </div>
+          <div class="form-field full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Your feedback or query" required></textarea>
+            <small class="error" id="errMessage"></small>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send</button>
+          <span class="form-status" id="formStatus" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2025</span>
+      <a href="#home" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Event Modal -->
+  <div class="modal" id="eventModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog" role="document">
+      <button class="modal-close" data-modal-close aria-label="Close">✕</button>
+      <div class="modal-header">
+        <h3 id="modalTitle">Event Details</h3>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-modal-close>Close</button>
+        <button class="btn btn-primary" id="bookNow">Book & Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal (Dummy) -->
+  <div class="modal" id="paymentModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog" role="document">
+      <button class="modal-close" data-modal-close aria-label="Close">✕</button>
+      <div class="modal-header">
+        <h3>Complete Payment</h3>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label>Choose method</label>
+          <select id="paymentMethod">
+            <option value="upi">UPI</option>
+            <option value="card">Card</option>
+            <option value="netbanking">Net Banking</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Notes (optional)</label>
+          <input type="text" id="paymentNotes" placeholder="Any special requests" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" id="payNow">Pay Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog" role="document">
+      <button class="modal-close" data-modal-close aria-label="Close">✕</button>
+      <div class="modal-header">
+        <h3>Login</h3>
+      </div>
+      <form class="modal-body" id="loginForm" novalidate>
+        <div class="form-field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          <small class="error" id="errLoginEmail"></small>
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+          <small class="error" id="errLoginPassword"></small>
+        </div>
+        <div class="form-field" style="display:flex;align-items:center;gap:8px;">
+          <input type="checkbox" id="rememberMe" />
+          <label for="rememberMe" style="margin:0;">Remember me</label>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" id="loginSubmit">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
